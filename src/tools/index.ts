@@ -169,8 +169,9 @@ export function createGarminServer(client: GarminClient, _options: ToolOptions =
 
   const summaryMetric = (d: string) =>
     metric(() => api.dailySummary(d), (s) => num(s.restingHeartRate) || num(s.totalSteps), (s) => pick(s, SUMMARY_FIELDS));
+  // The official API returns the night as a flat object; a dailySleepDTO wrapper is also accepted.
   const sleepMetric = (d: string) =>
-    metric(() => api.dailySleep(d), (s) => (s.dailySleepDTO?.sleepTimeSeconds ?? 0) > 0, (s) => pick(s.dailySleepDTO, SLEEP_FIELDS));
+    metric(async () => { const s: any = await api.dailySleep(d); return s?.dailySleepDTO ?? s; }, (s) => (s.sleepTimeSeconds ?? 0) > 0, (s) => pick(s, SLEEP_FIELDS));
   const hrvMetric = (d: string) =>
     metric(() => api.hrv(d), (h) => num(h.hrvSummary?.lastNightAvg), (h) => scrub(h.hrvSummary));
 
