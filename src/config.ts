@@ -57,7 +57,7 @@ export function loadGarminConfig(env: Env = process.env): GarminConfig {
     apiKey: required(env, 'GARMIN_PERSONAL_API_KEY'),
     baseUrl: (env.GARMIN_PERSONAL_API_BASE_URL?.trim() || DEFAULT_GARMIN_BASE_URL).replace(/\/+$/, ''),
     timeoutMs: intEnv(env, 'GARMIN_TIMEOUT_MS', 30_000),
-    timeZone: env.GARMIN_TIMEZONE?.trim() || 'Europe/Stockholm',
+    timeZone: env.GARMIN_TIMEZONE?.trim() || 'Australia/Melbourne',
   };
 }
 

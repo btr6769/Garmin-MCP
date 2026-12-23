@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { isAllowedApiPath } from '../src/tools/index.js';
 import { sampleArray, shrinkToFit } from '../src/tools/result.js';
 
 describe('result shaping', () => {
@@ -22,11 +21,4 @@ describe('result shaping', () => {
     expect(sampleArray([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3)).toEqual([1, 6, 10]);
   });
 
-  it('restricts the raw GET tool to service paths', () => {
-    expect(isAllowedApiPath('/usersummary-service/usersummary/daily')).toBe(true);
-    expect(isAllowedApiPath('/personalapitoken-service/personal-api/personal-api-key/token')).toBe(false);
-    expect(isAllowedApiPath('https://evil.example/x')).toBe(false);
-    expect(isAllowedApiPath('/foo-service/../../etc')).toBe(false);
-    expect(isAllowedApiPath('//evil.example/x-service/')).toBe(false);
-  });
 });

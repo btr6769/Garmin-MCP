@@ -221,19 +221,17 @@ describe('MCP over HTTP', () => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name);
     expect(names).toContain('get_daily_overview');
-    expect(names).toContain('analyze_activity');
-    expect(names).not.toContain('save_activity_file');
+    expect(names.sort()).toEqual([
+      'get_activity', 'get_body_battery', 'get_daily_overview', 'get_daily_summaries', 'get_heart_rate',
+      'get_heart_rate_zones', 'get_hrv', 'get_hrv_summaries', 'get_sleep', 'get_sleep_summaries', 'get_stress',
+      'search_activities',
+    ]);
     expect(tools.every((t) => t.annotations?.readOnlyHint)).toBe(true);
 
-    const result = await client.callTool({ name: 'get_steps', arguments: { start_date: '2026-01-01', end_date: '2026-02-15' } });
-    const text = (result.content as Array<{ type: string; text: string }>)[0]!.text;
-    expect(JSON.parse(text)).toHaveLength(2);
-
-    const profile = await client.callTool({ name: 'get_profile', arguments: {} });
-    expect((profile.content as Array<{ text: string }>)[0]!.text).toContain('arvid');
-
-    const bad = await client.callTool({ name: 'garmin_api_get', arguments: { path: '/personalapitoken-service/x' } });
-    expect(bad.isError).toBe(true);
+    const result = await client.callTool({ name: 'get_sleep', arguments: { date: '2026-12-23' } });
+    const body = JSON.parse((result.content as Array<{ text: string }>)[0]!.text);
+    expect(['missing', 'error']).toContain(body.sleep.status);
+    expect(body.sync.freshness).toBe('unknown');
     await client.close();
   });
 

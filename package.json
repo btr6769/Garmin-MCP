@@ -20,7 +20,7 @@
     "@hono/node-server": "^2.1.6",
     "@modelcontextprotocol/server": "^2.4.0",
     "fflate": "^0.8.3",
-    "hono": "^4.13.16",
+    "hono": "4.13.26",
     "jose": "^6.2.15",
     "zod": "^4.6.7"
   },
